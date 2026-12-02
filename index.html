@@ -33,20 +33,22 @@
         <img src="assets/brand/logo-wordmark.png" alt="Epic Adcraft — Strategic Creative Solutions" width="160" height="44">
       </a>
 
-      <nav class="nav-links" aria-label="Main Navigation">
-        <a href="index.html" class="nav-link active">Home</a>
-        <a href="#about-us" class="nav-link">About Us</a>
-        <a href="#services" class="nav-link">Our Services</a>
-        <a href="#why-choose-us" class="nav-link">Why Choose Us</a>
-        <a href="blog.html" class="nav-link">Blog</a>
-        <a href="contact-us.html" class="nav-link">Contact Us</a>
-      </nav>
-
-      <div class="nav-actions">
+      <div class="nav-pill-shell">
+        <nav class="nav-links" aria-label="Main Navigation">
+          <a href="index.html" class="nav-link active">Home</a>
+          <a href="#about-us" class="nav-link">About Us</a>
+          <a href="#services" class="nav-link">Our Services</a>
+          <a href="#why-choose-us" class="nav-link">Why Choose Us</a>
+          <a href="blog.html" class="nav-link">Blog</a>
+          <a href="contact-us.html" class="nav-link">Contact Us</a>
+        </nav>
         <a href="contact-us.html" class="btn btn-primary btn-sm">
           Get Started
           <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
         </a>
+      </div>
+
+      <div class="nav-actions">
         <button class="mobile-menu-btn" id="mobile-menu-open" aria-label="Open navigation menu" aria-expanded="false">
           <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
         </button>
@@ -84,20 +86,67 @@
       <div class="hero-bg-media" aria-hidden="true"></div>
       <div class="hero-bg-scrim" aria-hidden="true"></div>
 
-      <div class="container hero-content">
-        <span class="eyebrow">Strategic Creative Solutions • Kochi, Kerala</span>
-        <h1 class="hero-title">
-          Transforming Ideas <span class="text-gradient" style="background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">into Results</span>
-        </h1>
-        <p class="hero-subtitle">
-          We combine creativity and strategy to deliver solutions that move your business forward.
-        </p>
-        <div class="hero-cta-group">
-          <a href="contact-us.html" class="btn btn-primary">
-            Get Started
-            <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
-          </a>
-          <a href="#services" class="btn btn-secondary">Explore Our Services</a>
+      <div class="container hero-bento-layout">
+        <div class="hero-content">
+          <span class="eyebrow">Performance &amp; Creative Agency • Kochi</span>
+          <h1 class="hero-title">
+            Transforming Ideas into <span class="text-gradient" style="background: var(--gradient-text); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent;">Measurable Results</span>
+          </h1>
+          <p class="hero-subtitle">
+            We combine creative strategy, high-converting media buying, and brand storytelling to deliver solutions that move your business forward.
+          </p>
+          <div class="hero-cta-group">
+            <a href="contact-us.html" class="btn btn-primary">
+              Get Started
+              <svg class="arrow-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
+            </a>
+            <a href="#services" class="btn btn-secondary">Explore Services</a>
+          </div>
+        </div>
+
+        <!-- Floating Performance Bento Showcase -->
+        <div class="hero-bento-stage">
+          <div class="hero-bento-ambient" aria-hidden="true"></div>
+          <div class="hero-bento-grid">
+            <div class="hero-bento-tile">
+              <div class="hero-bento-num">200+</div>
+              <div class="hero-bento-label">Projects<br>Delivered</div>
+            </div>
+
+            <div class="hero-bento-tile">
+              <div class="hero-bento-tile-head">
+                <div class="hero-bento-num">10</div>
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="rgba(228,16,168,0.8)" stroke-width="1.6" aria-hidden="true">
+                  <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                  <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                  <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+                </svg>
+              </div>
+              <div class="hero-bento-label">Full-Funnel<br>Services</div>
+            </div>
+
+            <div class="hero-bento-tile hero-bento-chart">
+              <div class="hero-bento-chart-title">ROAS &amp; Lead Growth Focus</div>
+              <div class="hero-bento-chart-sub">Performance Ads &bull; SEO &bull; Brand Authority</div>
+              <svg class="hero-growth-svg" viewBox="0 0 360 110" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="epicGrowthLine" x1="0" y1="95" x2="350" y2="12" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#8b5cf6"/>
+                    <stop offset="55%" stop-color="#e410a8"/>
+                    <stop offset="100%" stop-color="#f9a8d4"/>
+                  </linearGradient>
+                  <linearGradient id="epicGrowthFill" x1="180" y1="12" x2="180" y2="110" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#e410a8" stop-opacity="0.34"/>
+                    <stop offset="100%" stop-color="#e410a8" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <path d="M10 98 C55 82, 85 52, 130 62 C175 72, 195 36, 235 44 C272 52, 305 26, 344 12 L344 110 L10 110 Z" fill="url(#epicGrowthFill)"/>
+                <path d="M10 98 C55 82, 85 52, 130 62 C175 72, 195 36, 235 44 C272 52, 305 26, 344 12" stroke="url(#epicGrowthLine)" stroke-width="3.5" stroke-linecap="round"/>
+                <path d="M332 10 L345 11 L341 24" stroke="#f9a8d4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -487,87 +536,97 @@
     </section>
 
     <!-- ===================================================================
-         5. Why Choose Us & Stats Bar
+         5. Why Choose Us — Architectural Bento Layout
          =================================================================== -->
     <section class="section" id="why-choose-us">
       <div class="container">
-        <div class="section-header centered reveal">
-          <span class="eyebrow">Why Choose Us</span>
-          <h2 class="section-title">The Strategy Behind <span class="text-gradient">Our Success</span></h2>
-          <p class="section-subtitle">
-            We start by understanding your brand, goals, and challenges to craft solutions that truly make an impact.
-          </p>
-        </div>
+        <div class="why-bento-shell reveal">
+          <div class="why-bento-grid">
+            <!-- Left Narrative + 2x2 Metrics Grid -->
+            <div class="why-left">
+              <span class="eyebrow">Why Choose Us</span>
+              <h2 class="section-title">The Strategy Behind <span class="text-gradient">Our Success</span></h2>
+              <p class="why-left-sub">
+                We start by understanding your brand, goals, and challenges to craft solutions that truly make an impact.
+              </p>
 
-        <div class="why-layout">
-          <div class="why-col">
-            <article class="glass-card why-card reveal">
-              <div class="why-icon">
-                <img src="assets/icons/icon-creative.png" alt="Creative Excellence icon" loading="lazy">
+              <div class="why-stats-wrap">
+                <img class="why-watermark-emblem" src="assets/brand/logo-monogram.png" alt="" aria-hidden="true" loading="lazy">
+                <div class="why-stats-bento" id="stats-bar">
+                  <div class="why-stat-tile">
+                    <div class="stat-value"><span class="count-up" data-target="5">5</span>+</div>
+                    <div class="stat-label">Years Of Experience</div>
+                  </div>
+                  <div class="why-stat-tile">
+                    <div class="stat-value"><span class="count-up" data-target="12">12</span>+</div>
+                    <div class="stat-label">Expert Team</div>
+                  </div>
+                  <div class="why-stat-tile">
+                    <div class="stat-value"><span class="count-up" data-target="200">200</span>+</div>
+                    <div class="stat-label">Projects Completed</div>
+                  </div>
+                  <div class="why-stat-tile">
+                    <div class="stat-value"><span class="count-up" data-target="30">30</span>+</div>
+                    <div class="stat-label">Services</div>
+                  </div>
+                </div>
               </div>
-              <div>
-                <h3>Creative Excellence</h3>
-                <p>Innovative ideas that make your brand stand out.</p>
-              </div>
-            </article>
-
-            <article class="glass-card why-card reveal reveal-delay-1">
-              <div class="why-icon">
-                <img src="assets/icons/icon-strategy.webp" alt="Tailored Strategies icon" loading="lazy">
-              </div>
-              <div>
-                <h3>Tailored Strategies</h3>
-                <p>Custom solutions designed for your unique goals.</p>
-              </div>
-            </article>
-          </div>
-
-          <div class="why-emblem reveal" aria-hidden="true">
-            <div class="why-emblem-ring">
-              <img src="assets/brand/logo-monogram.png" alt="Epic Adcraft emblem" loading="lazy">
             </div>
-          </div>
 
-          <div class="why-col">
-            <article class="glass-card why-card reveal">
-              <div class="why-icon">
-                <img src="assets/icons/icon-execution.png" alt="Reliable Execution icon" loading="lazy">
-              </div>
-              <div>
-                <h3>Reliable Execution</h3>
-                <p>On-time delivery with professional precision.</p>
-              </div>
-            </article>
+            <!-- Right 01-04 Architectural Pillar Stack -->
+            <div class="why-right">
+              <article class="why-pillar-card">
+                <div class="why-pillar-left">
+                  <div class="why-pillar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+                  </div>
+                  <div>
+                    <h3>Creative Excellence</h3>
+                    <p>Innovative ideas that make your brand stand out.</p>
+                  </div>
+                </div>
+                <span class="why-pillar-num">01</span>
+              </article>
 
-            <article class="glass-card why-card reveal reveal-delay-1">
-              <div class="why-icon">
-                <img src="assets/icons/icon-growth.png" alt="Measurable Growth icon" loading="lazy">
-              </div>
-              <div>
-                <h3>Measurable Growth</h3>
-                <p>Data-driven approach focused on real results.</p>
-              </div>
-            </article>
-          </div>
-        </div>
+              <article class="why-pillar-card">
+                <div class="why-pillar-left">
+                  <div class="why-pillar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>
+                  </div>
+                  <div>
+                    <h3>Tailored Strategies</h3>
+                    <p>Custom solutions designed for your unique goals.</p>
+                  </div>
+                </div>
+                <span class="why-pillar-num">02</span>
+              </article>
 
-        <!-- Animated Stats Bar -->
-        <div class="glass-card stats-bar reveal" id="stats-bar">
-          <div class="stat-item">
-            <div class="stat-value"><span class="count-up" data-target="5">5</span>+</div>
-            <div class="stat-label">Years Of Experience</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value"><span class="count-up" data-target="12">12</span>+</div>
-            <div class="stat-label">Expert Team</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value"><span class="count-up" data-target="200">200</span>+</div>
-            <div class="stat-label">Projects Completed</div>
-          </div>
-          <div class="stat-item">
-            <div class="stat-value"><span class="count-up" data-target="30">30</span>+</div>
-            <div class="stat-label">Services</div>
+              <article class="why-pillar-card">
+                <div class="why-pillar-left">
+                  <div class="why-pillar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                  </div>
+                  <div>
+                    <h3>Reliable Execution</h3>
+                    <p>On-time delivery with professional precision.</p>
+                  </div>
+                </div>
+                <span class="why-pillar-num">03</span>
+              </article>
+
+              <article class="why-pillar-card">
+                <div class="why-pillar-left">
+                  <div class="why-pillar-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+                  </div>
+                  <div>
+                    <h3>Measurable Growth</h3>
+                    <p>Data-driven approach focused on real results.</p>
+                  </div>
+                </div>
+                <span class="why-pillar-num">04</span>
+              </article>
+            </div>
           </div>
         </div>
       </div>
@@ -617,7 +676,7 @@
             </div>
           </div>
 
-          <div class="testimonial-dots" id="testimonial-dots" role="tablist" aria-label="Select testimonial"></div>
+          <div class="testimonial-avatars" id="testimonial-dots" role="tablist" aria-label="Select testimonial"></div>
         </div>
       </div>
     </section>

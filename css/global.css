@@ -261,18 +261,30 @@ main, header, footer {
   object-fit: contain;
 }
 
+.nav-pill-shell {
+  display: flex;
+  align-items: center;
+  gap: 1.35rem;
+  padding: 0.36rem 0.38rem 0.36rem 1.45rem;
+  border-radius: var(--radius-pill);
+  background: rgba(18, 13, 33, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  backdrop-filter: blur(18px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+}
+
 .nav-links {
   display: flex;
   align-items: center;
-  gap: clamp(1.1rem, 2vw, 2rem);
+  gap: clamp(1rem, 1.7vw, 1.65rem);
 }
 
 .nav-link {
-  font-size: 0.9375rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-secondary);
   position: relative;
-  padding-block: 0.35rem;
+  padding-block: 0.32rem;
 }
 
 .nav-link::after {
@@ -385,6 +397,7 @@ main, header, footer {
 }
 
 @media (max-width: 960px) {
+  .nav-pill-shell,
   .nav-links,
   .nav-actions .btn {
     display: none;
