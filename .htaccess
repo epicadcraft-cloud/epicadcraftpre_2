@@ -1,0 +1,13 @@
+# Epic Adcraft — Hostinger Apache/LiteSpeed Security Rules
+Options -Indexes
+
+# Block direct HTTP access to admin credentials & PHP config
+<FilesMatch "^(auth\.json|config\.php)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
