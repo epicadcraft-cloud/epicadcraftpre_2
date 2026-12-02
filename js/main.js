@@ -2,6 +2,7 @@
    Epic Adcraft — Global UI Interactions
    ========================================================================== */
 document.addEventListener('DOMContentLoaded', () => {
+  initCleanNavigation();
   initHeaderScroll();
   initMobileDrawer();
   initHeroSpotlight();
@@ -9,6 +10,81 @@ document.addEventListener('DOMContentLoaded', () => {
   initStatsCountUp();
   initNewsletterForm();
 });
+
+function initCleanNavigation() {
+  const isHttp = window.location.protocol.startsWith('http');
+  const path = window.location.pathname;
+  const isHomePage = path === '/' || path.endsWith('/index.html') || path.endsWith('/');
+
+  // Strip trailing /index.html or #hash from visible URL on HTTP(S)
+  if (isHttp && (path.endsWith('/index.html') || window.location.hash)) {
+    const cleanPath = path.endsWith('/index.html') ? path.slice(0, -'index.html'.length) : path;
+    const pendingHash = window.location.hash ? window.location.hash.slice(1) : '';
+    window.history.replaceState(null, '', cleanPath + window.location.search);
+    if (pendingHash) {
+      const target = document.getElementById(pendingHash);
+      if (target) {
+        setTimeout(() => target.scrollIntoView({ behavior: 'smooth' }), 60);
+      }
+    }
+  }
+
+  // Handle cross-page section scroll without putting #section in URL
+  const queuedTarget = sessionStorage.getItem('epic_scroll_target');
+  if (queuedTarget && isHomePage) {
+    sessionStorage.removeItem('epic_scroll_target');
+    const el = document.getElementById(queuedTarget);
+    if (el) {
+      setTimeout(() => el.scrollIntoView({ behavior: 'smooth' }), 80);
+    }
+  }
+
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+
+    const href = link.getAttribute('href');
+    if (!href || href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) {
+      return;
+    }
+
+    // 1. Same-page hash links (#about-us, #services, #why-choose-us, #section-1)
+    if (href.startsWith('#') && href.length > 1) {
+      const target = document.getElementById(href.slice(1));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth' });
+      }
+      return;
+    }
+
+    // 2. Homepage links (index.html or ./)
+    if (href === 'index.html' || href === './' || href === '/') {
+      if (isHomePage) {
+        e.preventDefault();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else if (isHttp) {
+        e.preventDefault();
+        window.location.href = './';
+      }
+      return;
+    }
+
+    // 3. Cross-page homepage section links (index.html#about-us -> clean / + smooth scroll)
+    if (href.startsWith('index.html#')) {
+      const targetId = href.split('#')[1];
+      if (!targetId) return;
+      e.preventDefault();
+      if (isHomePage) {
+        const target = document.getElementById(targetId);
+        if (target) target.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        sessionStorage.setItem('epic_scroll_target', targetId);
+        window.location.href = isHttp ? './' : 'index.html';
+      }
+    }
+  });
+}
 
 function initHeaderScroll() {
   const header = document.getElementById('site-header');

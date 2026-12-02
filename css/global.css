@@ -105,7 +105,6 @@ main, header, footer {
 .eyebrow {
   display: inline-flex;
   align-items: center;
-  gap: 0.55rem;
   padding: 0.42rem 1rem;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.04);
@@ -116,15 +115,6 @@ main, header, footer {
   letter-spacing: 0.04em;
   text-transform: uppercase;
   backdrop-filter: blur(8px);
-}
-
-.eyebrow::before {
-  content: "";
-  width: 7px;
-  height: 7px;
-  border-radius: 50%;
-  background: var(--brand-orchid);
-  box-shadow: 0 0 12px var(--brand-orchid);
 }
 
 .section-header {
