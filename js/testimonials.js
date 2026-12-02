@@ -58,15 +58,12 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!dotsEl) return;
     dotsEl.innerHTML = TESTIMONIALS.map(
       (item, i) =>
-        `<button type="button" class="testimonial-avatar-pill ${i === index ? 'active' : ''}" data-index="${i}" aria-label="Show review by ${item.name}">
-          <img src="${item.avatar}" alt="${item.name}">
-          <span>${item.name.split(' ')[0]}</span>
-        </button>`
+        `<button type="button" class="testimonial-bar ${i === index ? 'active' : ''}" data-index="${i}" aria-label="Show review by ${item.name}"></button>`
     ).join('');
 
-    dotsEl.querySelectorAll('.testimonial-avatar-pill').forEach((pill) => {
-      pill.addEventListener('click', () => {
-        index = Number(pill.getAttribute('data-index'));
+    dotsEl.querySelectorAll('.testimonial-bar').forEach((bar) => {
+      bar.addEventListener('click', () => {
+        index = Number(bar.getAttribute('data-index'));
         renderSlide();
         restartAuto();
       });
