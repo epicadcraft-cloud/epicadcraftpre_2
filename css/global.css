@@ -105,6 +105,7 @@ main, header, footer {
 .eyebrow {
   display: inline-flex;
   align-items: center;
+  align-self: flex-start;
   padding: 0.42rem 1rem;
   border-radius: var(--radius-pill);
   background: rgba(255, 255, 255, 0.04);
@@ -302,7 +303,7 @@ main, header, footer {
 }
 
 .nav-link:hover::after,
-.nav-link.active::after {
+.nav-link:focus-visible::after {
   width: 100%;
 }
 
@@ -402,6 +403,21 @@ main, header, footer {
 
   .mobile-menu-btn {
     display: inline-flex;
+  }
+}
+
+@media (max-width: 640px) {
+  :root {
+    --nav-height: 68px;
+  }
+  .section {
+    padding-block: 3.25rem;
+  }
+  .brand-logo img {
+    height: 36px;
+  }
+  .section-header {
+    margin-bottom: 1.85rem;
   }
 }
 
