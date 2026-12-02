@@ -417,6 +417,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
+  white-space: nowrap;
 }
 
 .service-link-detail:hover {
@@ -432,6 +433,12 @@
 @media (max-width: 640px) {
   .services-grid {
     grid-auto-columns: 100%;
+  }
+  .services-dot {
+    width: 11px;
+  }
+  .services-dot.active {
+    width: 24px;
   }
 }
 
