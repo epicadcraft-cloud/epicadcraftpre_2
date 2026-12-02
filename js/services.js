@@ -135,14 +135,84 @@ const SERVICES_META = {
 };
 
 document.addEventListener('DOMContentLoaded', () => {
-  initServiceFilters();
+  initServicesSliderAndFilters();
   initServiceModal();
 });
 
-function initServiceFilters() {
+function initServicesSliderAndFilters() {
+  const track = document.getElementById('services-grid');
   const tabs = document.querySelectorAll('.filter-tab[data-filter]');
-  const cards = document.querySelectorAll('.service-card[data-category]');
-  if (!tabs.length || !cards.length) return;
+  const cards = Array.from(document.querySelectorAll('.service-card[data-category]'));
+  const prevBtn = document.getElementById('services-prev');
+  const nextBtn = document.getElementById('services-next');
+  const dotsWrap = document.getElementById('services-dots');
+  if (!track || !cards.length) return;
+
+  let currentIndex = 0;
+
+  const getVisibleCards = () => cards.filter((c) => !c.classList.contains('is-hidden'));
+
+  const getPerView = () => {
+    if (window.innerWidth <= 640) return 1;
+    if (window.innerWidth <= 1024) return 2;
+    return 3;
+  };
+
+  const renderSlider = () => {
+    const visible = getVisibleCards();
+    const perView = getPerView();
+    const maxIndex = Math.max(0, visible.length - perView);
+    if (currentIndex > maxIndex) currentIndex = maxIndex;
+
+    const firstCard = visible[0];
+    if (firstCard) {
+      const gap = parseFloat(window.getComputedStyle(track).columnGap || window.getComputedStyle(track).gap || '21.6');
+      const stepWidth = firstCard.getBoundingClientRect().width + gap;
+      track.style.transform = `translateX(-${currentIndex * stepWidth}px)`;
+    } else {
+      track.style.transform = 'translateX(0)';
+    }
+
+    if (prevBtn) prevBtn.disabled = currentIndex <= 0;
+    if (nextBtn) nextBtn.disabled = currentIndex >= maxIndex;
+
+    if (dotsWrap) {
+      const totalStops = maxIndex + 1;
+      if (totalStops <= 1) {
+        dotsWrap.innerHTML = '';
+      } else {
+        dotsWrap.innerHTML = Array.from({ length: totalStops }, (_, i) =>
+          `<button type="button" class="services-dot ${i === currentIndex ? 'active' : ''}" data-slide="${i}" aria-label="Show services starting at ${i + 1}"></button>`
+        ).join('');
+
+        dotsWrap.querySelectorAll('.services-dot').forEach((dot) => {
+          dot.addEventListener('click', () => {
+            currentIndex = Number(dot.getAttribute('data-slide'));
+            renderSlider();
+          });
+        });
+      }
+    }
+  };
+
+  if (prevBtn) {
+    prevBtn.addEventListener('click', () => {
+      if (currentIndex > 0) {
+        currentIndex -= 1;
+        renderSlider();
+      }
+    });
+  }
+
+  if (nextBtn) {
+    nextBtn.addEventListener('click', () => {
+      const maxIndex = Math.max(0, getVisibleCards().length - getPerView());
+      if (currentIndex < maxIndex) {
+        currentIndex += 1;
+        renderSlider();
+      }
+    });
+  }
 
   tabs.forEach((tab) => {
     tab.addEventListener('click', () => {
@@ -160,8 +230,32 @@ function initServiceFilters() {
         card.classList.toggle('is-hidden', !match);
         if (match) card.classList.add('is-visible');
       });
+
+      currentIndex = 0;
+      renderSlider();
     });
   });
+
+  // Touch swipe support on mobile/tablet
+  let touchStartX = 0;
+  track.addEventListener('touchstart', (e) => {
+    touchStartX = e.changedTouches[0].clientX;
+  }, { passive: true });
+
+  track.addEventListener('touchend', (e) => {
+    const delta = e.changedTouches[0].clientX - touchStartX;
+    const maxIndex = Math.max(0, getVisibleCards().length - getPerView());
+    if (delta < -45 && currentIndex < maxIndex) {
+      currentIndex += 1;
+      renderSlider();
+    } else if (delta > 45 && currentIndex > 0) {
+      currentIndex -= 1;
+      renderSlider();
+    }
+  }, { passive: true });
+
+  window.addEventListener('resize', renderSlider);
+  renderSlider();
 }
 
 function initServiceModal() {

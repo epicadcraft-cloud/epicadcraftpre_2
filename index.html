@@ -104,27 +104,27 @@
       <!-- Capability Marquee -->
       <div class="marquee-strip" aria-label="Core capabilities">
         <div class="marquee-track">
-          <span class="marquee-item"><span class="marquee-dot"></span>Digital Marketing</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Branding</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>UI/UX Designing</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Content Production</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Social Media Marketing</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Website Design</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Search Engine Optimisation (SEO)</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Influencer Marketing</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Google Ads (PPC)</span>
-          <span class="marquee-item"><span class="marquee-dot"></span>Video Production</span>
+          <span class="marquee-item"><span class="marquee-sep" aria-hidden="true">/</span>Digital Marketing</span>
+          <span class="marquee-item"><span class="marquee-sep" aria-hidden="true">/</span>Branding</span>
+          <span class="marquee-item"><span class="marquee-sep" aria-hidden="true">/</span>UI/UX Designing</span>
+          <span class="marquee-item"><span class="marquee-sep" aria-hidden="true">/</span>Content Production</span>
+          <span class="marquee-item"><span class="marquee-sep" aria-hidden="true">/</span>Social Media Marketing</span>
+          <span class="marquee-item"><span class="marquee-sep" aria-hidden="true">/</span>Website Design</span>
+          <span class="marquee-item"><span class="marquee-sep" aria-hidden="true">/</span>Search Engine Optimisation (SEO)</span>
+          <span class="marquee-item"><span class="marquee-sep" aria-hidden="true">/</span>Influencer Marketing</span>
+          <span class="marquee-item"><span class="marquee-sep" aria-hidden="true">/</span>Google Ads (PPC)</span>
+          <span class="marquee-item"><span class="marquee-sep" aria-hidden="true">/</span>Video Production</span>
           <!-- Duplicate for seamless loop -->
-          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Digital Marketing</span>
-          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Branding</span>
-          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>UI/UX Designing</span>
-          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Content Production</span>
-          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Social Media Marketing</span>
-          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Website Design</span>
-          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Search Engine Optimisation (SEO)</span>
-          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Influencer Marketing</span>
-          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Google Ads (PPC)</span>
-          <span class="marquee-item" aria-hidden="true"><span class="marquee-dot"></span>Video Production</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-sep" aria-hidden="true">/</span>Digital Marketing</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-sep" aria-hidden="true">/</span>Branding</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-sep" aria-hidden="true">/</span>UI/UX Designing</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-sep" aria-hidden="true">/</span>Content Production</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-sep" aria-hidden="true">/</span>Social Media Marketing</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-sep" aria-hidden="true">/</span>Website Design</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-sep" aria-hidden="true">/</span>Search Engine Optimisation (SEO)</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-sep" aria-hidden="true">/</span>Influencer Marketing</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-sep" aria-hidden="true">/</span>Google Ads (PPC)</span>
+          <span class="marquee-item" aria-hidden="true"><span class="marquee-sep" aria-hidden="true">/</span>Video Production</span>
         </div>
       </div>
     </section>
@@ -219,7 +219,8 @@
           </div>
         </div>
 
-        <div class="services-grid" id="services-grid">
+        <div class="services-slider-viewport">
+          <div class="services-grid" id="services-grid">
           <!-- 01 -->
           <article class="glass-card service-card reveal" data-category="growth" data-service-id="digital-marketing">
             <div>
@@ -399,6 +400,19 @@
               <a href="contact-us.html?service=Video+Production" class="btn btn-secondary btn-sm">Book Appointment</a>
             </div>
           </article>
+          </div>
+        </div>
+
+        <div class="services-slider-footer">
+          <div class="services-dots" id="services-dots" role="tablist" aria-label="Service slider pages"></div>
+          <div class="services-slider-nav">
+            <button type="button" class="carousel-btn" id="services-prev" aria-label="Previous services">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m15 18-6-6 6-6"/></svg>
+            </button>
+            <button type="button" class="carousel-btn" id="services-next" aria-label="Next services">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m9 18 6-6-6-6"/></svg>
+            </button>
+          </div>
         </div>
       </div>
     </section>
